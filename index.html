@@ -1,0 +1,1868 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Forth Nova Technologies Ltd | Solving Tomorrow's Problems Today</title>
+  <meta name="description" content="Forth Nova Technologies Ltd — Custom software development, mobile apps, corporate websites, and business automation in Surulere, Lagos, Nigeria." />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome 6 Free CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Devicon CDN for FAQ Floating Tech Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            fnNavy: '#001A3D',
+            fnVoid: '#000E24',
+            fnCard: '#00265C',
+            fnBlue: '#007BFF',
+            fnCyan: '#00A3FF',
+            fnIce: '#E6F2FF',
+            fnSurface: '#F5F9FF',
+            fnSlate: '#94A3B8',
+            waGreen: '#25D366'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* =====================================================================
+       BASE & BRAND VARIABLES
+       ===================================================================== */
+    :root {
+      --fn-navy: #001A3D;
+      --fn-void: #000E24;
+      --fn-card: #00265C;
+      --fn-blue: #007BFF;
+      --fn-cyan: #00A3FF;
+      --fn-ice: #E6F2FF;
+      --fn-slate: #94A3B8;
+      --fn-border: rgba(0, 163, 255, 0.22);
+      --wa-green: #25D366;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      background-color: var(--fn-void);
+      color: #FFFFFF;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+    body.menu-open {
+      overflow: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    }
+
+    /* Subtle Tech Grid Background */
+    .bg-grid-pattern {
+      background-image:
+        linear-gradient(rgba(0, 163, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 163, 255, 0.05) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    /* Glass Card & Hover Glow */
+    .glass-card {
+      background: rgba(0, 26, 61, 0.62);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--fn-border);
+      border-radius: 24px;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .glass-card:hover {
+      border-color: rgba(0, 123, 255, 0.65);
+      box-shadow: 0 22px 48px rgba(0, 123, 255, 0.18);
+    }
+
+    /* Responsive Horizontal White Logo Styling (No white pill background) */
+    .logo-pill-wrap {
+      display: inline-flex;
+      align-items: center;
+      background: transparent;
+      border-radius: 0;
+      padding: 0;
+      box-shadow: none;
+    }
+    .logo-header-img {
+      max-height: 36px;
+      height: auto;
+      width: auto;
+      max-width: 190px;
+      object-fit: contain;
+      filter: none;
+    }
+    .logo-footer-img {
+      max-height: 52px;
+      height: auto;
+      width: auto;
+      max-width: 240px;
+      object-fit: contain;
+      filter: none;
+    }
+    @media (min-width: 769px) {
+      .logo-header-img {
+        max-height: 44px;
+        max-width: 240px;
+      }
+      .logo-footer-img {
+        max-height: 52px;
+        max-width: 270px;
+      }
+    }
+
+    /* Top Scroll Progress Bar */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 9998;
+      background: linear-gradient(90deg, #007BFF, #00A3FF);
+      box-shadow: 0 0 10px rgba(0, 163, 255, 0.7);
+      pointer-events: none;
+    }
+
+    /* Sticky Navbar */
+    #navbar {
+      background: rgba(0, 14, 36, 0.75);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(0, 163, 255, 0.16);
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+    }
+    #navbar.scrolled {
+      background: rgba(0, 14, 36, 0.96);
+      box-shadow: 0 14px 36px rgba(0, 14, 36, 0.65);
+    }
+    .nav-link.active {
+      color: #FFFFFF;
+      background: rgba(0, 123, 255, 0.28);
+    }
+
+    /* Mobile Full-Screen Overlay Menu */
+    #mobile-menu {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(0, 14, 36, 0.98);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      justify-content: flex-start;
+      padding-top: 110px;
+      gap: 8px;
+      transform: translateX(100%);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease, visibility 0.3s ease;
+    }
+    #mobile-menu.open {
+      transform: translateX(0);
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    /* Hero Slides */
+    .hero-slide {
+      display: none;
+      animation: fadeSlideIn 0.45s ease;
+    }
+    .hero-slide.active {
+      display: block;
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Widescreen 16/10 Laptop Mockup (Locked Side-by-Side on Mobile & Desktop) */
+    .laptop-lid {
+      position: relative;
+      width: 92%;
+      margin: 0 auto;
+      background: linear-gradient(145deg, #0b254a 0%, #000E24 70%, #001A3D 100%);
+      border: 2px solid rgba(148, 163, 184, 0.35);
+      border-bottom: none;
+      border-radius: 14px 14px 0 0;
+      padding: 8px 8px 6px;
+      box-shadow: 0 -4px 28px rgba(0, 123, 255, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+    @media (min-width: 640px) {
+      .laptop-lid { padding: 12px 12px 10px; border-radius: 16px 16px 0 0; }
+    }
+    .laptop-screen {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: #000E24;
+      border: 1px solid rgba(0, 163, 255, 0.25);
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .laptop-ui-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 8px;
+      padding: 8px;
+      flex: 1;
+      min-height: 0;
+      align-items: stretch;
+    }
+    @media (min-width: 640px) {
+      .laptop-ui-grid { gap: 12px; padding: 12px; }
+    }
+    .laptop-base {
+      position: relative;
+      width: 100%;
+      height: 11px;
+      background: linear-gradient(180deg, #94A3B8 0%, #334E75 40%, #001A3D 100%);
+      border-radius: 2px 2px 12px 12px;
+      box-shadow: 0 20px 44px rgba(0, 123, 255, 0.4);
+    }
+    .laptop-base::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 18%;
+      height: 4px;
+      background: #000E24;
+      border-radius: 0 0 6px 6px;
+    }
+
+    /* Typing cursor */
+    .cursor-blink {
+      display: inline-block;
+      width: 5px;
+      height: 10px;
+      background: #00A3FF;
+      vertical-align: middle;
+      margin-left: 2px;
+      animation: blink 0.85s step-end infinite;
+    }
+    @keyframes blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
+
+    /* Portfolio Reactive Spotlight Overlay (pointer-events: none) */
+    .pf-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .pf-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), rgba(0, 163, 255, 0.16), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .pf-card:hover::before {
+      opacity: 1;
+    }
+    .pf-card > * {
+      position: relative;
+      z-index: 2;
+    }
+    .pf-tab-btn {
+      position: relative;
+      z-index: 10;
+      pointer-events: auto;
+      cursor: pointer;
+    }
+    .pf-tab-btn.active {
+      background: #007BFF;
+      color: #FFFFFF;
+      box-shadow: 0 0 12px rgba(0, 163, 255, 0.5);
+    }
+
+    /* Smooth Progress Bar inside Portfolio Mockups */
+    .pf-bar {
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* FAQ Accordion */
+    .faq-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease;
+    }
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    /* =====================================================================
+       FAQ ANIMATED FLOATING PROGRAMMING LANGUAGE BADGES
+       ===================================================================== */
+    @keyframes faqFloat {
+      0%, 100% {
+        transform: translateY(0px) rotate(-3deg);
+      }
+      50% {
+        transform: translateY(-14px) rotate(3deg);
+      }
+    }
+    .faq-tech-badge {
+      position: absolute;
+      width: 64px;
+      height: 64px;
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(0, 163, 255, 0.22);
+      border-radius: 18px;
+      box-shadow: 0 8px 24px rgba(0, 123, 255, 0.22), 0 0 18px rgba(0, 163, 255, 0.14);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      pointer-events: none;
+      user-select: none;
+      z-index: 1;
+      animation-name: faqFloat;
+      animation-timing-function: ease-in-out;
+      animation-iteration-count: infinite;
+    }
+    .faq-tech-badge i {
+      font-size: 24px;
+      line-height: 1;
+    }
+    .faq-tech-badge span {
+      font-size: 10px;
+      line-height: 1;
+      font-weight: 600;
+      color: #E6F2FF;
+      letter-spacing: 0.01em;
+    }
+
+    /* Mobile: Faint opacity 0.25 behind FAQ content */
+    @media (max-width: 1023px) {
+      .faq-tech-badge {
+        opacity: 0.25;
+      }
+    }
+    @media (min-width: 1024px) {
+      .faq-tech-badge {
+        opacity: 0.92;
+      }
+    }
+
+    /* Floating WhatsApp Pulse */
+    .wa-pulse::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background: #25D366;
+      animation: waPulse 2s ease-out infinite;
+      z-index: -1;
+    }
+    @keyframes waPulse {
+      0% { transform: scale(1); opacity: 0.65; }
+      100% { transform: scale(1.6); opacity: 0; }
+    }
+
+    /* FORTH NOVA - MOBILE STICKY HEADER FIX */
+    @media (max-width: 768px) {
+      #scroll-progress { z-index: 10000 !important; }
+      #navbar { position: fixed !important; top: 0 !important; left: 0 !important; width: 100% !important; height: 70px !important; z-index: 9999 !important; background: rgba(0, 14, 36, 0.96) !important; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+      #navbar > div { height: 70px !important; padding-left: 20px !important; padding-right: 20px !important; }
+      #navbar .logo-header-img { max-height: 36px !important; max-width: 190px !important; width: auto !important; }
+      body { padding-top: 70px !important; overflow-x: hidden !important; }
+      section[id] { scroll-margin-top: 76px; }
+      #home { min-height: calc(100vh - 70px) !important; padding-top: 24px !important; }
+      #mobile-menu { position: fixed !important; top: 0 !important; left: 0 !important; width: 100% !important; height: 100vh !important; z-index: 10001 !important; background: #000E24 !important; overflow-y: auto !important; }
+    }
+
+    /* Footer Contact & Social Icons */
+    .footer-contact-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .footer-contact-icon {
+      width: 36px;
+      height: 36px;
+      min-width: 36px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 123, 255, 0.12);
+      border: 1px solid rgba(0, 163, 255, 0.25);
+      color: #00A3FF;
+      font-size: 14px;
+      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+    .footer-contact-item:hover .footer-contact-icon {
+      background-color: #007BFF;
+      border-color: #007BFF;
+      color: #FFFFFF;
+    }
+    .footer-contact-text {
+      min-width: 0;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .footer-social-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 12px;
+      margin-top: 22px;
+      flex-wrap: wrap;
+    }
+    .footer-social-btn {
+      width: 42px;
+      height: 42px;
+      min-width: 42px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 26, 61, 0.62);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(0, 163, 255, 0.25);
+      color: #E6F2FF;
+      font-size: 16px;
+      transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
+    }
+    .footer-social-btn:hover {
+      transform: translateY(-4px);
+      background-color: #007BFF;
+      border-color: #007BFF;
+      color: #FFFFFF;
+      box-shadow: 0 10px 24px rgba(0, 123, 255, 0.45);
+    }
+
+    /* Footer 4-Column Responsive Layout */
+    .fn-footer {
+      padding-top: 70px;
+      padding-bottom: 30px;
+    }
+    .fn-footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+    @media (min-width: 640px) {
+      .fn-footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 40px;
+      }
+    }
+    @media (min-width: 1024px) {
+      .fn-footer-grid {
+        grid-template-columns: 1.4fr 1fr 1fr 1.3fr;
+        gap: 48px;
+      }
+    }
+  </style>
+</head>
+<body class="bg-fnVoid text-white antialiased selection:bg-fnBlue selection:text-white">
+
+  <!-- Scroll Progress Bar -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Sticky Glass Navbar -->
+  <header id="navbar" class="sticky top-0 z-50 w-full">
+    <div class="mx-auto flex h-[76px] max-w-7xl items-center justify-between gap-4 px-5 sm:px-8 lg:px-10">
+      <!-- Brand Logo (Horizontal white logo for both desktop & mobile) -->
+      <a href="#home" class="logo-pill-wrap shrink-0" aria-label="Forth Nova Technologies Ltd">
+        <img
+          src="https://i.postimg.cc/j2snyH7N/Meta-AI-forth-nova-logo-horizontal-white-20261220-103258.png"
+          alt="Forth Nova Technologies Ltd"
+          class="logo-header-img"
+        />
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden items-center gap-1 lg:flex" aria-label="Primary Navigation">
+        <a href="#home" data-nav="home" class="nav-link active rounded-full px-4 py-2 text-sm font-semibold text-fnSlate transition hover:bg-fnBlue/15 hover:text-white">Home</a>
+        <a href="#about" data-nav="about" class="nav-link rounded-full px-4 py-2 text-sm font-semibold text-fnSlate transition hover:bg-fnBlue/15 hover:text-white">About</a>
+        <a href="#services" data-nav="services" class="nav-link rounded-full px-4 py-2 text-sm font-semibold text-fnSlate transition hover:bg-fnBlue/15 hover:text-white">Services</a>
+        <a href="#portfolio" data-nav="portfolio" class="nav-link rounded-full px-4 py-2 text-sm font-semibold text-fnSlate transition hover:bg-fnBlue/15 hover:text-white">Portfolio</a>
+        <a href="#pricing" data-nav="pricing" class="nav-link rounded-full px-4 py-2 text-sm font-semibold text-fnSlate transition hover:bg-fnBlue/15 hover:text-white">Pricing</a>
+        <a href="#team" data-nav="team" class="nav-link rounded-full px-4 py-2 text-sm font-semibold text-fnSlate transition hover:bg-fnBlue/15 hover:text-white">Team</a>
+        <a href="#contact" data-nav="contact" class="nav-link rounded-full px-4 py-2 text-sm font-semibold text-fnSlate transition hover:bg-fnBlue/15 hover:text-white">Contact</a>
+      </nav>
+
+      <!-- Desktop CTA -->
+      <button type="button" data-wa-msg="Hello Forth Nova Technologies, I would like to start a project." class="wa-trigger hidden items-center gap-2 rounded-xl bg-fnBlue px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-fnBlue/30 transition hover:-translate-y-0.5 hover:bg-fnCyan lg:inline-flex">
+        Start a Project
+      </button>
+
+      <!-- Mobile Hamburger Button -->
+      <button type="button" id="menu-open" aria-label="Open navigation menu" class="flex h-11 w-11 shrink-0 flex-col items-center justify-center gap-1.5 rounded-xl border border-fnCyan/35 bg-fnNavy/90 lg:hidden">
+        <span class="block h-0.5 w-5 rounded bg-white"></span>
+        <span class="block h-0.5 w-5 rounded bg-white"></span>
+        <span class="block h-0.5 w-5 rounded bg-white"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Full-Screen Slide-In Overlay Menu -->
+  <div id="mobile-menu" role="dialog" aria-modal="true" aria-label="Mobile Navigation" class="flex flex-col justify-start p-6 lg:hidden">
+    <div class="absolute left-0 right-0 top-0 flex items-center justify-between px-6 py-5">
+      <a href="#home" class="mobile-link logo-pill-wrap" aria-label="Forth Nova Technologies Ltd">
+        <img
+          src="https://i.postimg.cc/j2snyH7N/Meta-AI-forth-nova-logo-horizontal-white-20261220-103258.png"
+          alt="Forth Nova Technologies Ltd"
+          class="logo-header-img"
+        />
+      </a>
+      <button type="button" id="menu-close" aria-label="Close navigation menu" class="flex h-11 w-11 items-center justify-center rounded-xl border border-fnCyan/35 bg-fnNavy text-2xl font-light text-white">
+        &times;
+      </button>
+    </div>
+
+    <nav class="flex flex-col gap-2 font-display text-2xl font-bold">
+      <a href="#home" class="mobile-link transition hover:text-fnCyan">Home</a>
+      <a href="#about" class="mobile-link transition hover:text-fnCyan">About</a>
+      <a href="#services" class="mobile-link transition hover:text-fnCyan">Services</a>
+      <a href="#portfolio" class="mobile-link transition hover:text-fnCyan">Portfolio</a>
+      <a href="#pricing" class="mobile-link transition hover:text-fnCyan">Pricing</a>
+      <a href="#team" class="mobile-link transition hover:text-fnCyan">Team</a>
+      <a href="#contact" class="mobile-link transition hover:text-fnCyan">Contact</a>
+    </nav>
+
+    <button type="button" data-wa-msg="Hello Forth Nova Technologies, I would like to start a project." class="wa-trigger mt-auto flex w-full items-center justify-center gap-2 rounded-2xl bg-waGreen px-6 py-4 text-base font-bold text-fnVoid shadow-lg shadow-waGreen/25">
+      Chat on WhatsApp
+    </button>
+  </div>
+
+  <main>
+    <!-- ===================================================================
+         1. HERO SECTION (5-Slide Animated Hero + 16/10 Laptop + 15 SVG Badges)
+         =================================================================== -->
+    <section id="home" class="relative overflow-hidden bg-grid-pattern pb-16 pt-10 sm:pt-14 lg:pb-24 lg:pt-20">
+      <!-- Ambient Radial Glows -->
+      <div class="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-fnBlue/30 blur-[110px]"></div>
+      <div class="pointer-events-none absolute -right-24 top-12 h-96 w-96 rounded-full bg-fnCyan/20 blur-[120px]"></div>
+
+      <div class="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+        <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+
+          <!-- Left Column: 5-Slide Copy -->
+          <div class="lg:col-span-6">
+            <div class="min-h-[250px] sm:min-h-[270px]">
+              <div class="hero-slide active" data-slide="0">
+                <h1 class="font-display text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
+                  Solving <span class="text-fnCyan">Tomorrow's</span> Problems <span class="text-fnCyan">Today.</span>
+                </h1>
+                <p class="mt-5 max-w-xl text-base text-fnSlate sm:text-lg">
+                  Custom software, ERP, Church &amp; Hospital Management Systems built for ambitious Nigerian organizations.
+                </p>
+              </div>
+              <div class="hero-slide" data-slide="1">
+                <h1 class="font-display text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
+                  Powerful <span class="text-fnCyan">Mobile Apps</span> Your Customers Love.
+                </h1>
+                <p class="mt-5 max-w-xl text-base text-fnSlate sm:text-lg">
+                  Native and cross-platform Android &amp; iOS apps for e-commerce, bookings, logistics, and enterprise teams.
+                </p>
+              </div>
+              <div class="hero-slide" data-slide="2">
+                <h1 class="font-display text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
+                  Premium <span class="text-fnCyan">Websites</span> That <span class="text-fnCyan">Convert</span> Visitors.
+                </h1>
+                <p class="mt-5 max-w-xl text-base text-fnSlate sm:text-lg">
+                  Ultra-fast corporate platforms, school portals, and e-commerce storefronts engineered with modern design.
+                </p>
+              </div>
+              <div class="hero-slide" data-slide="3">
+                <h1 class="font-display text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
+                  <span class="text-fnCyan">Automate</span> Workflows. Multiply <span class="text-fnCyan">Output.</span>
+                </h1>
+                <p class="mt-5 max-w-xl text-base text-fnSlate sm:text-lg">
+                  Eliminate manual bottlenecks with smart automation, payment integrations, and executive dashboards.
+                </p>
+              </div>
+              <div class="hero-slide" data-slide="4">
+                <h1 class="font-display text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
+                  <span class="text-fnCyan">Digital Strategy</span> Built For <span class="text-fnCyan">Scale.</span>
+                </h1>
+                <p class="mt-5 max-w-xl text-base text-fnSlate sm:text-lg">
+                  From architecture planning to cloud deployment, we help you choose the right stack for lasting growth.
+                </p>
+              </div>
+            </div>
+
+            <!-- Hero CTAs -->
+            <div class="mt-7 flex flex-wrap items-center gap-3">
+              <a href="#services" class="inline-flex min-h-[48px] items-center justify-center rounded-xl border border-fnCyan/45 bg-fnNavy/70 px-6 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:border-fnCyan hover:bg-fnBlue/25">
+                Explore Solutions
+              </a>
+              <button type="button" data-wa-msg="Hello Forth Nova Technologies, I would like to request a quote." class="wa-trigger inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-waGreen px-6 py-3 text-sm font-bold text-fnVoid shadow-lg shadow-waGreen/20 transition hover:-translate-y-0.5">
+                WhatsApp Us
+              </button>
+            </div>
+
+            <!-- Slide Indicator Pills (01–05) -->
+            <div class="mt-8 flex items-center gap-2" id="hero-indicators" role="tablist" aria-label="Hero slides">
+              <button type="button" data-slide="0" class="hero-ind rounded-lg bg-fnBlue px-3 py-1.5 font-display text-xs font-bold text-white transition">01</button>
+              <button type="button" data-slide="1" class="hero-ind rounded-lg bg-white/10 px-3 py-1.5 font-display text-xs font-bold text-fnSlate transition hover:bg-white/20">02</button>
+              <button type="button" data-slide="2" class="hero-ind rounded-lg bg-white/10 px-3 py-1.5 font-display text-xs font-bold text-fnSlate transition hover:bg-white/20">03</button>
+              <button type="button" data-slide="3" class="hero-ind rounded-lg bg-white/10 px-3 py-1.5 font-display text-xs font-bold text-fnSlate transition hover:bg-white/20">04</button>
+              <button type="button" data-slide="4" class="hero-ind rounded-lg bg-white/10 px-3 py-1.5 font-display text-xs font-bold text-fnSlate transition hover:bg-white/20">05</button>
+            </div>
+          </div>
+
+          <!-- Right Column: True Widescreen 16/10 Laptop Mockup -->
+          <div class="lg:col-span-6">
+            <div class="mx-auto w-full max-w-[540px]">
+              <div class="laptop-lid">
+                <div class="laptop-screen">
+                  <!-- Top bar -->
+                  <div class="flex items-center justify-between border-b border-fnCyan/20 bg-fnNavy/95 px-3 py-1.5">
+                    <div class="flex items-center gap-1.5">
+                      <span class="h-2 w-2 rounded-full bg-fnCyan/40"></span>
+                      <span class="h-2 w-2 rounded-full bg-fnBlue/80"></span>
+                      <span class="h-2 w-2 rounded-full bg-fnCyan"></span>
+                    </div>
+                    <span id="term-filename" class="font-mono text-[10px] text-fnIce sm:text-xs">forthnova-core.ts</span>
+                    <span id="term-lang" class="text-[9px] font-bold tracking-wider text-fnCyan sm:text-[10px]">TYPESCRIPT</span>
+                  </div>
+
+                  <!-- Side-by-Side 1.35fr 1fr Grid (Locked on Mobile & Desktop) -->
+                  <div class="laptop-ui-grid">
+                    <!-- Code Editor -->
+                    <div class="overflow-hidden rounded-lg border border-fnCyan/20 bg-fnNavy/55 p-2 font-mono text-[9px] leading-relaxed text-fnIce sm:p-3 sm:text-[11px]">
+                      <span id="term-code" class="whitespace-pre-wrap break-words"></span><span class="cursor-blink"></span>
+                    </div>
+
+                    <!-- Right Live Metrics -->
+                    <div class="flex min-h-0 flex-col gap-1.5 sm:gap-2">
+                      <div class="rounded-lg border border-fnCyan/20 bg-fnNavy/75 px-2 py-1.5 sm:px-2.5 sm:py-2">
+                        <div id="lm-label-1" class="text-[8px] uppercase tracking-wider text-fnSlate sm:text-[9px]">Active Modules</div>
+                        <div id="lm-val-1" class="font-display text-xs font-extrabold text-white sm:text-sm">12 Live</div>
+                      </div>
+                      <div class="rounded-lg border border-fnCyan/20 bg-fnNavy/75 px-2 py-1.5 sm:px-2.5 sm:py-2">
+                        <div id="lm-label-2" class="text-[8px] uppercase tracking-wider text-fnSlate sm:text-[9px]">System Uptime</div>
+                        <div id="lm-val-2" class="font-display text-xs font-extrabold text-fnCyan sm:text-sm">99.98%</div>
+                      </div>
+                      <div class="flex flex-1 flex-col justify-between rounded-lg border border-fnCyan/20 bg-fnNavy/75 px-2 py-1.5 sm:px-2.5 sm:py-2">
+                        <div class="text-[8px] uppercase tracking-wider text-fnSlate sm:text-[9px]">Throughput</div>
+                        <div class="flex h-7 items-end gap-1 pt-1 sm:h-11">
+                          <div id="lm-bar-1" class="pf-bar flex-1 rounded-t bg-fnBlue/40" style="height: 45%;"></div>
+                          <div id="lm-bar-2" class="pf-bar flex-1 rounded-t bg-fnBlue/60" style="height: 68%;"></div>
+                          <div id="lm-bar-3" class="pf-bar flex-1 rounded-t bg-fnBlue/80" style="height: 82%;"></div>
+                          <div id="lm-bar-4" class="pf-bar flex-1 rounded-t bg-gradient-to-t from-fnBlue to-fnCyan" style="height: 95%;"></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="laptop-base"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 15 Clean Inline SVG Programming Language / Tech Badges -->
+        <div class="mt-12 border-t border-fnCyan/15 pt-8">
+          <p class="mb-4 text-center text-[11px] font-bold uppercase tracking-[0.2em] text-fnSlate">
+            Engineered With Modern Technologies
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+            <!-- 1. HTML5 -->
+            <span class="inline-flex items-center gap-1.5 rounded-xl border border-fnCyan/20 bg-fnNavy/70 px-3 py-1.5 text-xs font-semibold text-fnIce">
+              <svg class="h-4 w-4 text-fnCyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 3h16l-1.5 16L12 21l-6.5-2L4 3Z"/><path d="M8.5 8h7l-.3 3.5H9.2l.3 3 2.5.8 2.5-.8.2-2"/></svg>HTML5
+            </span>
+            <!-- 2. CSS3 -->
+            <span class="inline-flex items-center gap-1.5 rounded-xl border border-fnCyan/20 bg-fnNavy/70 px-3 py-1.5 text-xs font-semibold text-fnIce">
+              <svg class="h-4 w-4 text-fnCyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 3h16l-1.5 16L12 21l-6.5-2L4 3Z"/><path d="M8 8h8l-.5 4H9.5l.3 2.5L12 15.3l2.2-.8"/></svg>CSS3
+            </span>
+            <!-- 3. JS -->
+            <span class="inline-flex items-center gap-1.5 rounded-xl border border-fnCyan/20 bg-fnNavy/70 px-3 py-1.5 text-xs font-semibold text-fnIce">
+              <svg class="h-4 w-4 text-fnCyan" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="4" stroke="currentColor" stroke-width="1.8"/><text x="12" y="15.5" text-anchor="middle" fill="currentColor" font-size="8.5" font-weight="800">JS</text></svg>JS
+            </span>
+            <!-- 4. TS -->
+            <span class="inline-flex items-center gap-1.5 rounded-xl border border-fnCyan/20 bg-fnNavy/70 px-3 py-1.5 text-xs font-semibold text-fnIce">
+              <svg class="h-4 w-4 text-fnCyan" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="4" stroke="currentColor" stroke-width="1.8"/><text x="12" y="15.5" text-anchor="middle" fill="currentColor" font-size="8.5" font-weight="800">TS</text></svg>TS
+            </span>
+            <!-- 5. React -->
+            <span class="inline-flex items-center gap-1.5 rounded-xl border border-fnCyan/20 bg-fnNavy/70 px-3 py-1.5 text-xs font-semibold text-fnIce">
+              <svg class="h-4 w-4 text-fnCyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="2" fill="currentColor"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(120 12 12)"/></svg>React
+            </span>
+            <!-- 6. Next.js -->
+            <span class="inline-flex items-center gap-1.5 rounded-xl border border-fnCyan/20 bg-fnNavy/70 px-3 py-1.5 text-xs font-semibold text-fnIce">
+              <svg class="h-4 w-4 text-fnCyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9 16V8l7 8M15 8v4"/></svg>Next.js
+            </span>
+            <!-- 7. Node -->
+            <span class="inline-flex items-center gap-1.5 rounded-xl border border-fnCyan/20 bg-fnNavy/70 px-3 py-1.5 text-xs font-semibold text-fnIce">
+              <svg class="h-4 w-4 text-fnCyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2.5 20 7v10l-8 4.5L4 17V7l8-4.5Z"/><path d="M9.5 14.5v-5l5 5v-5"/></svg>Node
+            </span>
+            <!-- 8. Python -->
+            <span class="inline-flex items-center gap-1.5 rounded-xl border border-fnCyan/20 bg-fnNavy/70 px-3 py-1.5 text-xs font-semibold text-fnIce">
+              <svg class="h-4 w-4 text-fnCyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3c-3 0-3 1.5-3 3v2h6V6c0-1.5 0-3-3-3Z"/><path d="M9 8H6a3 3 0 0 0-3 3v2a3 3 0 0 0 3 3h2v-2a3 3 0 0 1 3-3h4a3 3 0 0 0 3-3V8"/><path d="M12 21c3 0 3-1.5 3-3v-2H9v2c0 1.5 0 3 3 3Z"/></svg>Python
+            </span>
+            <!-- 9. PHP -->
+            <span class="inline-flex items-center gap-1.5 rounded-xl border border-fnCyan/20 bg-fnNavy/70 px-3 py-1.5 text-xs font-semibold text-fnIce">
+              <svg class="h-4 w-4 text-fnCyan" viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="12" rx="9.5" ry="5.5" stroke="currentColor" stroke-width="1.7"/><text x="12" y="14.5" text-anchor="middle" fill="currentColor" font-size="6.5" font-weight="800">PHP</text></svg>PHP
+            </span>
+            <!-- 10. Laravel -->
+            <span class="inline-flex items-center gap-1.5 rounded-xl border border-fnCyan/20 bg-fnNavy/70 px-3 py-1.5 text-xs font-semibold text-fnIce">
+              <svg class="h-4 w-4 text-fnCyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 6l4-2 4 2v8l4-2 4 2v4l-8 4-8-4V6Z"/></svg>Laravel
+            </span>
+            <!-- 11. Flutter -->
+            <span class="inline-flex items-center gap-1.5 rounded-xl border border-fnCyan/20 bg-fnNavy/70 px-3 py-1.5 text-xs font-semibold text-fnIce">
+              <svg class="h-4 w-4 text-fnCyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14 3 5 12l2.8 2.8L19.6 3H14Z"/><path d="M14 11.5 9.2 16.3 14 21h5.6l-4.8-4.7 4.8-4.8H14Z"/></svg>Flutter
+            </span>
+            <!-- 12. Dart -->
+            <span class="inline-flex items-center gap-1.5 rounded-xl border border-fnCyan/20 bg-fnNavy/70 px-3 py-1.5 text-xs font-semibold text-fnIce">
+              <svg class="h-4 w-4 text-fnCyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 12 12 4h6l2 2v6l-8 8-8-8Z"/><path d="M12 4v16"/></svg>Dart
+            </span>
+            <!-- 13. MySQL -->
+            <span class="inline-flex items-center gap-1.5 rounded-xl border border-fnCyan/20 bg-fnNavy/70 px-3 py-1.5 text-xs font-semibold text-fnIce">
+              <svg class="h-4 w-4 text-fnCyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><ellipse cx="12" cy="6" rx="7.5" ry="3"/><path d="M4.5 6v6c0 1.65 3.35 3 7.5 3s7.5-1.35 7.5-3V6"/><path d="M4.5 12v6c0 1.65 3.35 3 7.5 3s7.5-1.35 7.5-3v-6"/></svg>MySQL
+            </span>
+            <!-- 14. PostgreSQL -->
+            <span class="inline-flex items-center gap-1.5 rounded-xl border border-fnCyan/20 bg-fnNavy/70 px-3 py-1.5 text-xs font-semibold text-fnIce">
+              <svg class="h-4 w-4 text-fnCyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>PostgreSQL
+            </span>
+            <!-- 15. Docker -->
+            <span class="inline-flex items-center gap-1.5 rounded-xl border border-fnCyan/20 bg-fnNavy/70 px-3 py-1.5 text-xs font-semibold text-fnIce">
+              <svg class="h-4 w-4 text-fnCyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="10" width="3" height="3"/><rect x="8" y="10" width="3" height="3"/><rect x="12" y="10" width="3" height="3"/><rect x="8" y="6.5" width="3" height="3"/><path d="M2.5 14h16c1.5 0 2.5-.8 3-2-1-.5-2-.3-2.5 0 0 4-3 7-8.5 7S3.5 16.8 2.5 14Z"/></svg>Docker
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         2. ABOUT SECTION
+         =================================================================== -->
+    <section id="about" class="border-t border-fnCyan/15 py-20 lg:py-24">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+        <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+          <div class="lg:col-span-5">
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-fnCyan">About Forth Nova</span>
+            <h2 class="mt-3 font-display text-3xl font-bold leading-tight sm:text-4xl">
+              We Don't Just Build Software. We Build <span class="text-fnCyan">Intelligent Growth Engines.</span>
+            </h2>
+            <div class="mt-5 h-1 w-20 rounded-full bg-gradient-to-r from-fnBlue to-fnCyan"></div>
+          </div>
+          <div class="lg:col-span-7">
+            <div class="glass-card p-7 sm:p-9">
+              <p class="text-base leading-relaxed text-fnIce sm:text-lg">
+                Forth Nova Technologies Ltd is a Lagos-based software engineering company specializing in custom web platforms, mobile applications, enterprise software, and workflow automation. We help businesses, schools, churches, hospitals, and institutions simplify operations, delight users, and scale with confidence.
+              </p>
+              <div class="mt-6 grid grid-cols-1 gap-4 border-t border-fnCyan/15 pt-6 sm:grid-cols-2">
+                <div>
+                  <h3 class="font-display text-base font-bold text-white">Our Vision</h3>
+                  <p class="mt-1 text-sm text-fnSlate">To lead Africa's digital transformation by turning bold ideas into reliable, scalable software products.</p>
+                </div>
+                <div>
+                  <h3 class="font-display text-base font-bold text-white">Our Mission</h3>
+                  <p class="mt-1 text-sm text-fnSlate">To engineer accessible, high-impact technology solutions that solve real-world operational problems.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         3. SERVICES + INTERACTIVE PROJECT SCOPE ESTIMATOR
+         =================================================================== -->
+    <section id="services" class="border-t border-fnCyan/15 bg-fnNavy/30 py-20 lg:py-24">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+        <div class="mx-auto max-w-2xl text-center">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-fnCyan">Our Capabilities</span>
+          <h2 class="mt-3 font-display text-3xl font-bold sm:text-4xl">Solutions Built For <span class="text-fnCyan">Speed &amp; Scale</span></h2>
+          <p class="mt-3 text-fnSlate">Four core engineering pillars designed around measurable business outcomes.</p>
+        </div>
+
+        <div class="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="glass-card flex flex-col justify-between p-7 hover:-translate-y-1.5">
+            <div>
+              <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl border border-fnCyan/30 bg-fnBlue/20 text-fnCyan">
+                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>
+              </div>
+              <h3 class="font-display text-lg font-bold">Custom Web Platforms</h3>
+              <p class="mt-2 text-sm text-fnSlate">Fast, responsive corporate websites, portals, and e-commerce systems built to convert.</p>
+            </div>
+          </div>
+
+          <div class="glass-card flex flex-col justify-between p-7 hover:-translate-y-1.5">
+            <div>
+              <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl border border-fnCyan/30 bg-fnBlue/20 text-fnCyan">
+                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>
+              </div>
+              <h3 class="font-display text-lg font-bold">Mobile Apps</h3>
+              <p class="mt-2 text-sm text-fnSlate">Android, iOS, and Flutter apps engineered for smooth performance and customer retention.</p>
+            </div>
+          </div>
+
+          <div class="glass-card flex flex-col justify-between p-7 hover:-translate-y-1.5">
+            <div>
+              <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl border border-fnCyan/30 bg-fnBlue/20 text-fnCyan">
+                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m8 9-4 3 4 3m8-6 4 3-4 3m-2-9-4 12"/></svg>
+              </div>
+              <h3 class="font-display text-lg font-bold">Custom Enterprise Software</h3>
+              <p class="mt-2 text-sm text-fnSlate">Tailored ERP, Church, Hospital, and School Management platforms designed for your team.</p>
+            </div>
+          </div>
+
+          <div class="glass-card flex flex-col justify-between p-7 hover:-translate-y-1.5">
+            <div>
+              <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl border border-fnCyan/30 bg-fnBlue/20 text-fnCyan">
+                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>
+              </div>
+              <h3 class="font-display text-lg font-bold">Business Automation</h3>
+              <p class="mt-2 text-sm text-fnSlate">Automated billing, WhatsApp notifications, reporting dashboards, and API workflows.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Project Scope Estimator -->
+        <div class="glass-card mt-12 p-7 sm:p-9">
+          <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+            <div class="lg:col-span-7">
+              <span class="text-xs font-bold uppercase tracking-[0.2em] text-fnCyan">Scope Estimator</span>
+              <h3 class="mt-2 font-display text-2xl font-bold">Estimate Your Project Scope</h3>
+              <p class="mt-1 text-sm text-fnSlate">Select your service and scale to see an indicative budget range and send directly to WhatsApp.</p>
+
+              <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label for="est-service" class="mb-2 block text-xs font-bold uppercase tracking-wider text-fnSlate">Service Type</label>
+                  <select id="est-service" class="w-full rounded-xl border border-fnCyan/25 bg-fnVoid px-4 py-3 text-sm text-white outline-none focus:border-fnCyan">
+                    <option value="Custom Websites Development">Custom Websites Development</option>
+                    <option value="Business Automation">Business Automation</option>
+                    <option value="Mobile App Development">Mobile App Development</option>
+                    <option value="Custom Software Development">Custom Software Development</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="est-scale" class="mb-2 block text-xs font-bold uppercase tracking-wider text-fnSlate">Project Scale</label>
+                  <select id="est-scale" class="w-full rounded-xl border border-fnCyan/25 bg-fnVoid px-4 py-3 text-sm text-white outline-none focus:border-fnCyan">
+                    <option value="essential">Essential / Starter</option>
+                    <option value="growth" selected>Growth / Standard</option>
+                    <option value="enterprise">Enterprise / Full Suite</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-2xl border border-fnCyan/30 bg-fnVoid/90 p-6 lg:col-span-5">
+              <div class="flex items-center justify-between border-b border-fnCyan/15 pb-4">
+                <span class="text-xs font-bold uppercase tracking-wider text-fnSlate">Estimated Range</span>
+                <span id="est-range" class="font-display text-xl font-extrabold text-fnCyan">₦450k – ₦550k</span>
+              </div>
+              <div class="mt-4 flex items-center justify-between text-sm text-fnIce">
+                <span class="text-fnSlate">Estimated Timeline</span>
+                <span id="est-timeline" class="font-semibold">3–4 Weeks</span>
+              </div>
+              <button type="button" id="est-wa-btn" class="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-waGreen px-5 py-3.5 text-sm font-bold text-fnVoid shadow-lg shadow-waGreen/20 transition hover:-translate-y-0.5">
+                Send Scope to WhatsApp
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         4. PORTFOLIO SECTION (Filters + Spotlight + Working Inner Tabs)
+         =================================================================== -->
+    <section id="portfolio" class="border-t border-fnCyan/15 py-20 lg:py-24">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+        <div class="mx-auto max-w-2xl text-center">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-fnCyan">Our Portfolio</span>
+          <h2 class="mt-3 font-display text-3xl font-bold sm:text-4xl">Interactive Solutions <span class="text-fnCyan">Portfolio</span></h2>
+          <p class="mt-3 text-fnSlate">Filter by sector and click the inner tabs inside each system preview to explore live metrics.</p>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-2.5" id="portfolio-filters" role="tablist" aria-label="Filter portfolio by category">
+          <button type="button" data-filter="all" class="pf-filter-btn rounded-full bg-fnBlue px-5 py-2 text-sm font-semibold text-white shadow-lg shadow-fnBlue/30 transition">All</button>
+          <button type="button" data-filter="community" class="pf-filter-btn rounded-full border border-fnCyan/25 bg-fnNavy/70 px-5 py-2 text-sm font-semibold text-fnSlate transition hover:border-fnCyan hover:text-white">Community</button>
+          <button type="button" data-filter="health" class="pf-filter-btn rounded-full border border-fnCyan/25 bg-fnNavy/70 px-5 py-2 text-sm font-semibold text-fnSlate transition hover:border-fnCyan hover:text-white">Health</button>
+          <button type="button" data-filter="education" class="pf-filter-btn rounded-full border border-fnCyan/25 bg-fnNavy/70 px-5 py-2 text-sm font-semibold text-fnSlate transition hover:border-fnCyan hover:text-white">Education</button>
+          <button type="button" data-filter="commerce" class="pf-filter-btn rounded-full border border-fnCyan/25 bg-fnNavy/70 px-5 py-2 text-sm font-semibold text-fnSlate transition hover:border-fnCyan hover:text-white">Commerce</button>
+        </div>
+
+        <!-- Portfolio 2-Column Grid -->
+        <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2" id="portfolio-grid">
+
+          <!-- 1. Church Management System (ChMS) -->
+          <article class="glass-card pf-card p-6 hover:-translate-y-1 sm:p-7" data-cat="community">
+            <div class="mb-5 rounded-2xl border border-fnCyan/20 bg-fnVoid p-4 sm:p-5">
+              <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-bold text-fnCyan">ChMS Dashboard</span>
+                <div class="flex gap-1 rounded-lg bg-fnNavy p-1">
+                  <button type="button" class="pf-tab-btn active rounded-md px-2.5 py-1 text-[11px] font-semibold text-fnIce transition" data-target="chm" data-a="1,284" data-b="862" data-c="₦4.2M" data-w="84%">Members</button>
+                  <button type="button" class="pf-tab-btn rounded-md px-2.5 py-1 text-[11px] font-semibold text-fnSlate transition hover:text-white" data-target="chm" data-a="1,284" data-b="918" data-c="92%" data-w="92%">Attendance</button>
+                  <button type="button" class="pf-tab-btn rounded-md px-2.5 py-1 text-[11px] font-semibold text-fnSlate transition hover:text-white" data-target="chm" data-a="1,284" data-b="312" data-c="₦4.8M" data-w="88%">Giving</button>
+                </div>
+              </div>
+              <div class="mb-4 grid grid-cols-3 gap-2.5">
+                <div class="rounded-xl border border-fnCyan/15 bg-fnNavy/60 p-3">
+                  <p class="text-[10px] text-fnSlate">Registry</p>
+                  <p id="chm-a" class="mt-0.5 font-display text-sm font-extrabold sm:text-base">1,284</p>
+                </div>
+                <div class="rounded-xl border border-fnCyan/15 bg-fnNavy/60 p-3">
+                  <p class="text-[10px] text-fnSlate">Sunday</p>
+                  <p id="chm-b" class="mt-0.5 font-display text-sm font-extrabold text-fnCyan sm:text-base">862</p>
+                </div>
+                <div class="rounded-xl border border-fnCyan/15 bg-fnNavy/60 p-3">
+                  <p class="text-[10px] text-fnSlate">Summary</p>
+                  <p id="chm-c" class="mt-0.5 font-display text-sm font-extrabold sm:text-base">₦4.2M</p>
+                </div>
+              </div>
+              <div class="h-2 w-full overflow-hidden rounded-full bg-white/10">
+                <div id="chm-w" class="pf-bar h-full rounded-full bg-gradient-to-r from-fnBlue to-fnCyan" style="width: 84%;"></div>
+              </div>
+            </div>
+            <span class="inline-block rounded-full border border-fnCyan/30 bg-fnBlue/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-fnCyan">Community</span>
+            <h3 class="mt-3 font-display text-xl font-bold">Church Management System (ChMS)</h3>
+            <p class="mt-2 text-sm text-fnSlate">Member registry, service attendance tracking, online tithes &amp; offerings, and department coordination.</p>
+            <button type="button" data-wa-msg="Hello Forth Nova Technologies, I would like to request a similar system to the Church Management System (ChMS)." class="wa-trigger mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-fnCyan transition hover:text-white">
+              Request Similar System &rarr;
+            </button>
+          </article>
+
+          <!-- 2. Hospital Management System (HMS) -->
+          <article class="glass-card pf-card p-6 hover:-translate-y-1 sm:p-7" data-cat="health">
+            <div class="mb-5 rounded-2xl border border-fnCyan/20 bg-fnVoid p-4 sm:p-5">
+              <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-bold text-fnCyan">HMS Dashboard</span>
+                <div class="flex gap-1 rounded-lg bg-fnNavy p-1">
+                  <button type="button" class="pf-tab-btn active rounded-md px-2.5 py-1 text-[11px] font-semibold text-fnIce transition" data-target="hms" data-a="2,140" data-b="64" data-c="78%" data-w="78%">Patients</button>
+                  <button type="button" class="pf-tab-btn rounded-md px-2.5 py-1 text-[11px] font-semibold text-fnSlate transition hover:text-white" data-target="hms" data-a="2,140" data-b="82" data-c="94%" data-w="94%">Schedule</button>
+                  <button type="button" class="pf-tab-btn rounded-md px-2.5 py-1 text-[11px] font-semibold text-fnSlate transition hover:text-white" data-target="hms" data-a="2,140" data-b="49" data-c="18" data-w="86%">Pharmacy</button>
+                </div>
+              </div>
+              <div class="mb-4 grid grid-cols-3 gap-2.5">
+                <div class="rounded-xl border border-fnCyan/15 bg-fnNavy/60 p-3">
+                  <p class="text-[10px] text-fnSlate">Records</p>
+                  <p id="hms-a" class="mt-0.5 font-display text-sm font-extrabold sm:text-base">2,140</p>
+                </div>
+                <div class="rounded-xl border border-fnCyan/15 bg-fnNavy/60 p-3">
+                  <p class="text-[10px] text-fnSlate">Active</p>
+                  <p id="hms-b" class="mt-0.5 font-display text-sm font-extrabold text-fnCyan sm:text-base">64</p>
+                </div>
+                <div class="rounded-xl border border-fnCyan/15 bg-fnNavy/60 p-3">
+                  <p class="text-[10px] text-fnSlate">Capacity</p>
+                  <p id="hms-c" class="mt-0.5 font-display text-sm font-extrabold sm:text-base">78%</p>
+                </div>
+              </div>
+              <div class="h-2 w-full overflow-hidden rounded-full bg-white/10">
+                <div id="hms-w" class="pf-bar h-full rounded-full bg-gradient-to-r from-fnBlue to-fnCyan" style="width: 78%;"></div>
+              </div>
+            </div>
+            <span class="inline-block rounded-full border border-fnCyan/30 bg-fnBlue/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-fnCyan">Health</span>
+            <h3 class="mt-3 font-display text-xl font-bold">Hospital Management System (HMS)</h3>
+            <p class="mt-2 text-sm text-fnSlate">Electronic medical records, doctor appointments, pharmacy inventory, lab reports, and automated billing.</p>
+            <button type="button" data-wa-msg="Hello Forth Nova Technologies, I would like to request a similar system to the Hospital Management System (HMS)." class="wa-trigger mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-fnCyan transition hover:text-white">
+              Request Similar System &rarr;
+            </button>
+          </article>
+
+          <!-- 3. School Portal -->
+          <article class="glass-card pf-card p-6 hover:-translate-y-1 sm:p-7" data-cat="education">
+            <div class="mb-5 rounded-2xl border border-fnCyan/20 bg-fnVoid p-4 sm:p-5">
+              <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-bold text-fnCyan">School Portal</span>
+                <div class="flex gap-1 rounded-lg bg-fnNavy p-1">
+                  <button type="button" class="pf-tab-btn active rounded-md px-2.5 py-1 text-[11px] font-semibold text-fnIce transition" data-target="sch" data-a="1,048" data-b="96.4%" data-c="₦18.2M" data-w="88%">Students</button>
+                  <button type="button" class="pf-tab-btn rounded-md px-2.5 py-1 text-[11px] font-semibold text-fnSlate transition hover:text-white" data-target="sch" data-a="98.2%" data-b="Published" data-c="12 Classes" data-w="94%">Grades</button>
+                  <button type="button" class="pf-tab-btn rounded-md px-2.5 py-1 text-[11px] font-semibold text-fnSlate transition hover:text-white" data-target="sch" data-a="94% Paid" data-b="₦1.1M Due" data-c="Auto" data-w="90%">Fees</button>
+                </div>
+              </div>
+              <div class="mb-4 grid grid-cols-3 gap-2.5">
+                <div class="rounded-xl border border-fnCyan/15 bg-fnNavy/60 p-3">
+                  <p class="text-[10px] text-fnSlate">Primary</p>
+                  <p id="sch-a" class="mt-0.5 font-display text-sm font-extrabold sm:text-base">1,048</p>
+                </div>
+                <div class="rounded-xl border border-fnCyan/15 bg-fnNavy/60 p-3">
+                  <p class="text-[10px] text-fnSlate">Status</p>
+                  <p id="sch-b" class="mt-0.5 font-display text-sm font-extrabold text-fnCyan sm:text-base">96.4%</p>
+                </div>
+                <div class="rounded-xl border border-fnCyan/15 bg-fnNavy/60 p-3">
+                  <p class="text-[10px] text-fnSlate">Billing</p>
+                  <p id="sch-c" class="mt-0.5 font-display text-sm font-extrabold sm:text-base">₦18.2M</p>
+                </div>
+              </div>
+              <div class="h-2 w-full overflow-hidden rounded-full bg-white/10">
+                <div id="sch-w" class="pf-bar h-full rounded-full bg-gradient-to-r from-fnBlue to-fnCyan" style="width: 88%;"></div>
+              </div>
+            </div>
+            <span class="inline-block rounded-full border border-fnCyan/30 bg-fnBlue/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-fnCyan">Education</span>
+            <h3 class="mt-3 font-display text-xl font-bold">School Portal</h3>
+            <p class="mt-2 text-sm text-fnSlate">Admissions, fee billing, attendance, results compilation, and real-time parent portals.</p>
+            <button type="button" data-wa-msg="Hello Forth Nova Technologies, I would like to request a similar system to the School Portal." class="wa-trigger mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-fnCyan transition hover:text-white">
+              Request Similar System &rarr;
+            </button>
+          </article>
+
+          <!-- 4. E-commerce App -->
+          <article class="glass-card pf-card p-6 hover:-translate-y-1 sm:p-7" data-cat="commerce">
+            <div class="mb-5 rounded-2xl border border-fnCyan/20 bg-fnVoid p-4 sm:p-5">
+              <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-bold text-fnCyan">Commerce App</span>
+                <div class="flex gap-1 rounded-lg bg-fnNavy p-1">
+                  <button type="button" class="pf-tab-btn active rounded-md px-2.5 py-1 text-[11px] font-semibold text-fnIce transition" data-target="eco" data-a="342" data-b="18 Live" data-c="₦6.4M" data-w="82%">Orders</button>
+                  <button type="button" class="pf-tab-btn rounded-md px-2.5 py-1 text-[11px] font-semibold text-fnSlate transition hover:text-white" data-target="eco" data-a="1,280" data-b="97% Stock" data-c="04 Low" data-w="91%">Catalog</button>
+                  <button type="button" class="pf-tab-btn rounded-md px-2.5 py-1 text-[11px] font-semibold text-fnSlate transition hover:text-white" data-target="eco" data-a="₦6.4M" data-b="+42% MoM" data-c="₦18.7M" data-w="95%">Revenue</button>
+                </div>
+              </div>
+              <div class="mb-4 grid grid-cols-3 gap-2.5">
+                <div class="rounded-xl border border-fnCyan/15 bg-fnNavy/60 p-3">
+                  <p class="text-[10px] text-fnSlate">Metric</p>
+                  <p id="eco-a" class="mt-0.5 font-display text-sm font-extrabold sm:text-base">342</p>
+                </div>
+                <div class="rounded-xl border border-fnCyan/15 bg-fnNavy/60 p-3">
+                  <p class="text-[10px] text-fnSlate">Activity</p>
+                  <p id="eco-b" class="mt-0.5 font-display text-sm font-extrabold text-fnCyan sm:text-base">18 Live</p>
+                </div>
+                <div class="rounded-xl border border-fnCyan/15 bg-fnNavy/60 p-3">
+                  <p class="text-[10px] text-fnSlate">Total</p>
+                  <p id="eco-c" class="mt-0.5 font-display text-sm font-extrabold sm:text-base">₦6.4M</p>
+                </div>
+              </div>
+              <div class="h-2 w-full overflow-hidden rounded-full bg-white/10">
+                <div id="eco-w" class="pf-bar h-full rounded-full bg-gradient-to-r from-fnBlue to-fnCyan" style="width: 82%;"></div>
+              </div>
+            </div>
+            <span class="inline-block rounded-full border border-fnCyan/30 bg-fnBlue/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-fnCyan">Commerce</span>
+            <h3 class="mt-3 font-display text-xl font-bold">E-commerce App</h3>
+            <p class="mt-2 text-sm text-fnSlate">Seamless storefront with instant payments, live order tracking, inventory sync, and push alerts.</p>
+            <button type="button" data-wa-msg="Hello Forth Nova Technologies, I would like to request a similar system to the E-commerce App." class="wa-trigger mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-fnCyan transition hover:text-white">
+              Request Similar System &rarr;
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         5. PRICING SECTION (Abbreviated k & M figures)
+         =================================================================== -->
+    <section id="pricing" class="border-t border-fnCyan/15 bg-fnNavy/30 py-20 lg:py-24">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+        <div class="mx-auto max-w-2xl text-center">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-fnCyan">Transparent Investment</span>
+          <h2 class="mt-3 font-display text-3xl font-bold sm:text-4xl">Flexible <span class="text-fnCyan">Pricing</span> Packages</h2>
+          <p class="mt-3 text-fnSlate">Clear starting ranges tailored to your scope and business growth stage.</p>
+        </div>
+
+        <div class="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <!-- Custom Websites Development -->
+          <div class="glass-card flex flex-col justify-between p-7 hover:-translate-y-2">
+            <div>
+              <span class="inline-block rounded-full border border-fnCyan/30 bg-fnBlue/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-fnCyan">Websites</span>
+              <h3 class="mt-4 font-display text-lg font-bold">Custom Websites Development</h3>
+              <p class="mt-3 font-display text-2xl font-extrabold text-white">₦300k – ₦650k</p>
+              <p class="mt-1 text-xs text-fnSlate">Depending on pages &amp; integrations</p>
+              <ul class="mt-6 space-y-2.5 text-sm text-fnIce">
+                <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-fnCyan"></span>Responsive Mobile-First UI</li>
+                <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-fnCyan"></span>SEO &amp; Speed Optimization</li>
+                <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-fnCyan"></span>WhatsApp &amp; Contact Forms</li>
+              </ul>
+            </div>
+            <button type="button" data-wa-msg="Hello Forth Nova, I want a quote for Custom Websites Development (₦300k – ₦650k)." class="wa-trigger mt-8 flex w-full items-center justify-center rounded-xl bg-waGreen px-4 py-3 text-sm font-bold text-fnVoid transition hover:opacity-95">
+              Request Quote
+            </button>
+          </div>
+
+          <!-- Business Automation -->
+          <div class="glass-card flex flex-col justify-between p-7 hover:-translate-y-2">
+            <div>
+              <span class="inline-block rounded-full border border-fnCyan/30 bg-fnBlue/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-fnCyan">Automation</span>
+              <h3 class="mt-4 font-display text-lg font-bold">Business Automation</h3>
+              <p class="mt-3 font-display text-2xl font-extrabold text-white">₦250k – ₦2M</p>
+              <p class="mt-1 text-xs text-fnSlate">Workflows, APIs &amp; dashboards</p>
+              <ul class="mt-6 space-y-2.5 text-sm text-fnIce">
+                <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-fnCyan"></span>Automated Billing &amp; Alerts</li>
+                <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-fnCyan"></span>Payment Gateway Integration</li>
+                <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-fnCyan"></span>Live Executive Reporting</li>
+              </ul>
+            </div>
+            <button type="button" data-wa-msg="Hello Forth Nova, I want a quote for Business Automation (₦250k – ₦2M)." class="wa-trigger mt-8 flex w-full items-center justify-center rounded-xl bg-waGreen px-4 py-3 text-sm font-bold text-fnVoid transition hover:opacity-95">
+              Request Quote
+            </button>
+          </div>
+
+          <!-- Mobile App Development (Popular Highlight) -->
+          <div class="glass-card flex flex-col justify-between border-fnBlue bg-gradient-to-b from-fnCard/80 to-fnVoid p-7 shadow-xl shadow-fnBlue/20 hover:-translate-y-2">
+            <div>
+              <span class="inline-block rounded-full bg-gradient-to-r from-fnBlue to-fnCyan px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white">Popular</span>
+              <h3 class="mt-4 font-display text-lg font-bold">Mobile App Development</h3>
+              <p class="mt-3 font-display text-2xl font-extrabold text-white">₦1M – ₦6M</p>
+              <p class="mt-1 text-xs text-fnIce/80">iOS &amp; Android cross-platform</p>
+              <ul class="mt-6 space-y-2.5 text-sm text-fnIce">
+                <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-fnCyan"></span>Play Store &amp; App Store Ready</li>
+                <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-fnCyan"></span>Push Notifications &amp; Auth</li>
+                <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-fnCyan"></span>Admin Dashboard Included</li>
+              </ul>
+            </div>
+            <button type="button" data-wa-msg="Hello Forth Nova, I want a quote for Mobile App Development (₦1M – ₦6M)." class="wa-trigger mt-8 flex w-full items-center justify-center rounded-xl bg-waGreen px-4 py-3 text-sm font-bold text-fnVoid transition hover:opacity-95">
+              Request Quote
+            </button>
+          </div>
+
+          <!-- Custom Software Development -->
+          <div class="glass-card flex flex-col justify-between p-7 hover:-translate-y-2">
+            <div>
+              <span class="inline-block rounded-full border border-fnCyan/30 bg-fnBlue/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-fnCyan">Enterprise</span>
+              <h3 class="mt-4 font-display text-lg font-bold">Custom Software Development</h3>
+              <p class="mt-3 font-display text-2xl font-extrabold text-white">₦1M – ₦10M</p>
+              <p class="mt-1 text-xs text-fnSlate">ERP, ChMS, HMS &amp; Portals</p>
+              <ul class="mt-6 space-y-2.5 text-sm text-fnIce">
+                <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-fnCyan"></span>Full System Architecture</li>
+                <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-fnCyan"></span>Role-Based Access Control</li>
+                <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-fnCyan"></span>Cloud Deployment &amp; SLA</li>
+              </ul>
+            </div>
+            <button type="button" data-wa-msg="Hello Forth Nova, I want a quote for Custom Software Development (₦1M – ₦10M)." class="wa-trigger mt-8 flex w-full items-center justify-center rounded-xl bg-waGreen px-4 py-3 text-sm font-bold text-fnVoid transition hover:opacity-95">
+              Request Quote
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         6. CLIENT STORIES (Names & Roles ONLY — NO Company Names)
+         =================================================================== -->
+    <section class="border-t border-fnCyan/15 py-20 lg:py-24">
+      <div class="mx-auto max-w-4xl px-5 sm:px-8">
+        <div class="glass-card p-8 text-center sm:p-12">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-fnCyan">Client Stories</span>
+
+          <div class="mt-6 min-h-[150px]">
+            <div class="test-slide active">
+              <p class="text-lg leading-relaxed text-fnIce sm:text-xl">
+                "Forth Nova built our custom inventory and sales tracking platform in Surulere. We finally have real-time visibility across all branches and zero stock leakage."
+              </p>
+              <p class="mt-6 font-display text-base font-bold text-fnCyan">Adebayo Ogunleye</p>
+              <p class="text-xs text-fnSlate">Managing Director</p>
+            </div>
+            <div class="test-slide hidden">
+              <p class="text-lg leading-relaxed text-fnIce sm:text-xl">
+                "Their school management portal automated our fee billing and report cards completely. Parents love the experience and our admin team saves hours every week."
+              </p>
+              <p class="mt-6 font-display text-base font-bold text-fnCyan">Mrs. Chidinma Okafor</p>
+              <p class="text-xs text-fnSlate">Proprietress</p>
+            </div>
+            <div class="test-slide hidden">
+              <p class="text-lg leading-relaxed text-fnIce sm:text-xl">
+                "From our mobile ordering app to our corporate website redesign, Forth Nova delivered luxury-grade quality on schedule. Best technology partner we have worked with."
+              </p>
+              <p class="mt-6 font-display text-base font-bold text-fnCyan">Engr. Ibrahim Suleiman</p>
+              <p class="text-xs text-fnSlate">Founder</p>
+            </div>
+          </div>
+
+          <div class="mt-6 flex items-center justify-center gap-2" id="test-dots">
+            <button type="button" data-t="0" aria-label="Story 1" class="test-dot h-2 w-8 rounded-full bg-fnCyan transition-all"></button>
+            <button type="button" data-t="1" aria-label="Story 2" class="test-dot h-2 w-3 rounded-full bg-white/20 transition-all"></button>
+            <button type="button" data-t="2" aria-label="Story 3" class="test-dot h-2 w-3 rounded-full bg-white/20 transition-all"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         7. LEADERSHIP TEAM SECTION (Directly after Client Stories)
+         =================================================================== -->
+    <section id="team" class="border-t border-fnCyan/15 bg-fnNavy/30 py-20 lg:py-24">
+      <div class="mx-auto max-w-5xl px-5 sm:px-8 lg:px-10">
+        <div class="mx-auto max-w-2xl text-center">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-fnCyan">Executive Leadership</span>
+          <h2 class="mt-3 font-display text-3xl font-bold sm:text-4xl">Meet The <span class="text-fnCyan">Visionaries</span> Behind Forth Nova</h2>
+        </div>
+
+        <div class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
+          <article class="glass-card flex flex-col items-center p-8 text-center">
+            <div class="flex h-24 w-24 items-center justify-center rounded-full bg-gradient-to-br from-fnBlue to-fnCyan p-1 shadow-lg shadow-fnBlue/30">
+              <div class="flex h-full w-full items-center justify-center rounded-full bg-fnVoid font-display text-2xl font-extrabold text-white">AM</div>
+            </div>
+            <h3 class="mt-5 font-display text-xl font-bold">Mrs Anita Chidima Mouka</h3>
+            <span class="mt-2 inline-block rounded-full border border-fnCyan/35 bg-fnBlue/15 px-4 py-1 text-xs font-bold uppercase tracking-wider text-fnCyan">
+              Co-Founder, MD/CEO
+            </span>
+            <p class="mt-4 max-w-sm text-sm text-fnSlate">
+              Leads corporate vision, strategic partnerships, client growth, and operational excellence so every digital solution delivers measurable impact.
+            </p>
+            <div class="mt-6 flex flex-wrap justify-center gap-2.5">
+              <button type="button" data-wa-msg="Hello Mrs Anita Chidima Mouka / Forth Nova, I would like to connect." class="wa-trigger rounded-xl bg-waGreen px-4 py-2 text-xs font-bold text-fnVoid">WhatsApp</button>
+              <a href="mailto:info@forthnovatech.com?subject=Inquiry%20for%20Mrs%20Anita%20Chidima%20Mouka" class="rounded-xl border border-fnCyan/35 px-4 py-2 text-xs font-semibold text-white transition hover:bg-fnBlue/20">Email</a>
+            </div>
+          </article>
+
+          <article class="glass-card flex flex-col items-center p-8 text-center">
+            <div class="flex h-24 w-24 items-center justify-center rounded-full bg-gradient-to-br from-fnBlue to-fnCyan p-1 shadow-lg shadow-fnBlue/30">
+              <div class="flex h-full w-full items-center justify-center rounded-full bg-fnVoid font-display text-2xl font-extrabold text-white">EC</div>
+            </div>
+            <h3 class="mt-5 font-display text-xl font-bold">Eze Augustine Chinago</h3>
+            <span class="mt-2 inline-block rounded-full border border-fnCyan/35 bg-fnBlue/15 px-4 py-1 text-xs font-bold uppercase tracking-wider text-fnCyan">
+              Co-Founder, CTO/CEO
+            </span>
+            <p class="mt-4 max-w-sm text-sm text-fnSlate">
+              Spearheads software architecture, mobile and web engineering, business automation, and scalable cloud infrastructure for mission-critical systems.
+            </p>
+            <div class="mt-6 flex flex-wrap justify-center gap-2.5">
+              <button type="button" data-wa-msg="Hello Eze Augustine Chinago / Forth Nova, I would like to discuss a technical project." class="wa-trigger rounded-xl bg-waGreen px-4 py-2 text-xs font-bold text-fnVoid">WhatsApp</button>
+              <a href="mailto:info@forthnovatech.com?subject=Technical%20Inquiry%20for%20Eze%20Augustine%20Chinago" class="rounded-xl border border-fnCyan/35 px-4 py-2 text-xs font-semibold text-white transition hover:bg-fnBlue/20">Email</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         8. FAQ ACCORDION (With Animated Floating Devicon Tech Badges)
+         =================================================================== -->
+    <section id="faq" class="relative overflow-hidden border-t border-fnCyan/15 py-20 lg:py-24">
+      <!-- Floating Programming Language Icons: LEFT SIDE (5 Icons) -->
+      <div aria-hidden="true" class="faq-tech-badge left-[3%] top-[10%] xl:left-[6%]" style="animation-duration: 5.2s; animation-delay: 0s;">
+        <i class="devicon-javascript-plain colored"></i>
+        <span>JS</span>
+      </div>
+      <div aria-hidden="true" class="faq-tech-badge hidden left-[9%] top-[30%] lg:flex xl:left-[12%]" style="animation-duration: 6.4s; animation-delay: 0.8s;">
+        <i class="devicon-typescript-plain colored"></i>
+        <span>TS</span>
+      </div>
+      <div aria-hidden="true" class="faq-tech-badge hidden left-[2%] top-[52%] lg:flex xl:left-[5%]" style="animation-duration: 4.8s; animation-delay: 1.4s;">
+        <i class="devicon-react-original colored"></i>
+        <span>React</span>
+      </div>
+      <div aria-hidden="true" class="faq-tech-badge left-[4%] bottom-[16%] lg:left-[10%] lg:bottom-[18%] xl:left-[13%]" style="animation-duration: 6.9s; animation-delay: 0.4s;">
+        <i class="devicon-nextjs-plain text-white"></i>
+        <span>Next.js</span>
+      </div>
+      <div aria-hidden="true" class="faq-tech-badge hidden left-[3%] bottom-[6%] lg:flex xl:left-[7%]" style="animation-duration: 5.7s; animation-delay: 1.9s;">
+        <i class="devicon-nodejs-plain colored"></i>
+        <span>Node.js</span>
+      </div>
+
+      <!-- Floating Programming Language Icons: RIGHT SIDE (5 Icons) -->
+      <div aria-hidden="true" class="faq-tech-badge right-[3%] top-[12%] xl:right-[6%]" style="animation-duration: 5.8s; animation-delay: 0.5s;">
+        <i class="devicon-python-plain colored"></i>
+        <span>Python</span>
+      </div>
+      <div aria-hidden="true" class="faq-tech-badge hidden right-[9%] top-[32%] lg:flex xl:right-[12%]" style="animation-duration: 4.5s; animation-delay: 1.2s;">
+        <i class="devicon-flutter-plain colored"></i>
+        <span>Flutter</span>
+      </div>
+      <div aria-hidden="true" class="faq-tech-badge hidden right-[2%] top-[54%] lg:flex xl:right-[5%]" style="animation-duration: 6.2s; animation-delay: 0.3s;">
+        <i class="devicon-html5-plain colored"></i>
+        <span>HTML5</span>
+      </div>
+      <div aria-hidden="true" class="faq-tech-badge right-[4%] bottom-[16%] lg:right-[10%] lg:bottom-[18%] xl:right-[13%]" style="animation-duration: 6.7s; animation-delay: 1.6s;">
+        <i class="devicon-css3-plain colored"></i>
+        <span>CSS3</span>
+      </div>
+      <div aria-hidden="true" class="faq-tech-badge hidden right-[3%] bottom-[6%] lg:flex xl:right-[7%]" style="animation-duration: 5.1s; animation-delay: 2.1s;">
+        <i class="devicon-postgresql-plain colored"></i>
+        <span>Postgres</span>
+      </div>
+
+      <div class="relative z-10 mx-auto max-w-3xl px-5 sm:px-8">
+        <div class="text-center">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-fnCyan">Got Questions?</span>
+          <h2 class="mt-3 font-display text-3xl font-bold sm:text-4xl">Frequently Asked Questions</h2>
+        </div>
+
+        <div class="mt-10 space-y-3">
+          <div class="glass-card faq-item overflow-hidden">
+            <button type="button" class="faq-toggle flex w-full items-center justify-between gap-4 px-6 py-5 text-left font-display text-base font-semibold text-white">
+              <span>How much does a website or custom software project cost?</span>
+              <span class="faq-icon text-2xl leading-none text-fnCyan transition-transform duration-300">+</span>
+            </button>
+            <div class="faq-content">
+              <p class="px-6 pb-5 text-sm text-fnSlate">Custom websites range from ₦300k – ₦650k, business automation from ₦250k – ₦2M, mobile apps from ₦1M – ₦6M, and custom enterprise software from ₦1M – ₦10M.</p>
+            </div>
+          </div>
+
+          <div class="glass-card faq-item overflow-hidden">
+            <button type="button" class="faq-toggle flex w-full items-center justify-between gap-4 px-6 py-5 text-left font-display text-base font-semibold text-white">
+              <span>How long does it take to build and launch a project?</span>
+              <span class="faq-icon text-2xl leading-none text-fnCyan transition-transform duration-300">+</span>
+            </button>
+            <div class="faq-content">
+              <p class="px-6 pb-5 text-sm text-fnSlate">Corporate websites typically take 2–4 weeks. Mobile apps and custom enterprise platforms (ChMS, HMS, School Portals) usually take 6–12 weeks depending on scope.</p>
+            </div>
+          </div>
+
+          <div class="glass-card faq-item overflow-hidden">
+            <button type="button" class="faq-toggle flex w-full items-center justify-between gap-4 px-6 py-5 text-left font-display text-base font-semibold text-white">
+              <span>Do you offer post-launch support and maintenance?</span>
+              <span class="faq-icon text-2xl leading-none text-fnCyan transition-transform duration-300">+</span>
+            </button>
+            <div class="faq-content">
+              <p class="px-6 pb-5 text-sm text-fnSlate">Yes. We provide ongoing maintenance, security updates, automated backups, staff training, and responsive Lagos-based technical support.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         9. CONTACT SECTION
+         =================================================================== -->
+    <section id="contact" class="border-t border-fnCyan/15 bg-fnNavy/30 py-20 lg:py-24">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+        <div class="grid grid-cols-1 gap-10 lg:grid-cols-12">
+          <div class="lg:col-span-5">
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-fnCyan">Get In Touch</span>
+            <h2 class="mt-3 font-display text-3xl font-bold sm:text-4xl">Let's Build Something <span class="text-fnCyan">Extraordinary</span></h2>
+            <p class="mt-3 text-fnSlate">Reach out to our Surulere office or send your project brief straight to WhatsApp.</p>
+
+            <div class="mt-8 space-y-4">
+              <div class="glass-card flex items-start gap-4 p-5">
+                <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-fnBlue/20 text-fnCyan">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
+                <div>
+                  <h3 class="text-sm font-bold text-white">Office Address</h3>
+                  <p class="mt-0.5 text-sm text-fnSlate">7 James Robertson Street, Surulere, Lagos, Nigeria</p>
+                </div>
+              </div>
+
+              <div class="glass-card flex items-start gap-4 p-5">
+                <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-fnBlue/20 text-fnCyan">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                </div>
+                <div>
+                  <h3 class="text-sm font-bold text-white">Phone / WhatsApp</h3>
+                  <p class="mt-0.5 text-sm text-fnSlate"><a href="tel:+2348051478723" class="hover:text-fnCyan">0805 147 8723</a></p>
+                </div>
+              </div>
+
+              <div class="glass-card flex items-start gap-4 p-5">
+                <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-fnBlue/20 text-fnCyan">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                </div>
+                <div>
+                  <h3 class="text-sm font-bold text-white">Email &amp; Website</h3>
+                  <p class="mt-0.5 text-sm text-fnSlate">info@forthnovatech.com &bull; forthnovatech.com</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <form id="contact-form" class="glass-card space-y-5 p-7 sm:p-9" novalidate>
+              <div>
+                <h3 class="font-display text-xl font-bold">Start a Project Brief</h3>
+                <p class="mt-1 text-sm text-fnSlate">Fill in your details and we will open WhatsApp with your brief pre-filled.</p>
+              </div>
+
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label for="cf-name" class="mb-2 block text-xs font-bold uppercase tracking-wider text-fnSlate">Full Name *</label>
+                  <input id="cf-name" type="text" required placeholder="Your full name" class="w-full rounded-xl border border-fnCyan/25 bg-fnVoid px-4 py-3 text-sm text-white placeholder-fnSlate/60 outline-none focus:border-fnCyan" />
+                </div>
+                <div>
+                  <label for="cf-phone" class="mb-2 block text-xs font-bold uppercase tracking-wider text-fnSlate">Phone / WhatsApp *</label>
+                  <input id="cf-phone" type="tel" required placeholder="0805 147 8723" class="w-full rounded-xl border border-fnCyan/25 bg-fnVoid px-4 py-3 text-sm text-white placeholder-fnSlate/60 outline-none focus:border-fnCyan" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label for="cf-email" class="mb-2 block text-xs font-bold uppercase tracking-wider text-fnSlate">Email Address *</label>
+                  <input id="cf-email" type="email" required placeholder="you@company.com" class="w-full rounded-xl border border-fnCyan/25 bg-fnVoid px-4 py-3 text-sm text-white placeholder-fnSlate/60 outline-none focus:border-fnCyan" />
+                </div>
+                <div>
+                  <label for="cf-service" class="mb-2 block text-xs font-bold uppercase tracking-wider text-fnSlate">Service Needed</label>
+                  <select id="cf-service" class="w-full rounded-xl border border-fnCyan/25 bg-fnVoid px-4 py-3 text-sm text-white outline-none focus:border-fnCyan">
+                    <option value="Custom Websites Development">Custom Websites Development</option>
+                    <option value="Business Automation">Business Automation</option>
+                    <option value="Mobile App Development">Mobile App Development</option>
+                    <option value="Custom Software Development">Custom Software Development</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="cf-details" class="mb-2 block text-xs font-bold uppercase tracking-wider text-fnSlate">Project Details *</label>
+                <textarea id="cf-details" rows="4" required placeholder="Tell us about your project goals, features, or timeline..." class="w-full rounded-xl border border-fnCyan/25 bg-fnVoid px-4 py-3 text-sm text-white placeholder-fnSlate/60 outline-none focus:border-fnCyan"></textarea>
+              </div>
+
+              <div id="form-feedback" class="hidden rounded-xl border border-fnCyan/40 bg-fnBlue/20 px-4 py-3 text-sm font-medium text-fnIce"></div>
+
+              <button type="submit" class="flex w-full items-center justify-center gap-2 rounded-xl bg-waGreen px-6 py-4 text-sm font-bold text-fnVoid shadow-lg shadow-waGreen/20 transition hover:-translate-y-0.5">
+                Send Project Brief via WhatsApp &rarr;
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================
+       10. FOOTER (Balanced 4-Column Grid)
+       =================================================================== -->
+  <footer class="fn-footer border-t border-fnCyan/15 bg-fnVoid">
+    <div class="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
+      <div class="fn-footer-grid border-b border-fnCyan/15 pb-10">
+        <!-- Column 1: Brand -->
+        <div>
+          <a href="#home" class="logo-pill-wrap mb-4" aria-label="Forth Nova Technologies Ltd">
+            <img
+              src="https://i.postimg.cc/j2snyH7N/Meta-AI-forth-nova-logo-horizontal-white-20261220-103258.png"
+              alt="Forth Nova Technologies Ltd"
+              class="logo-footer-img"
+            />
+          </a>
+          <p class="mt-3 max-w-xs text-sm text-fnSlate">
+            Solving tomorrow's problems today. Custom software, mobile apps, corporate websites, and automation from Lagos, Nigeria.
+          </p>
+        </div>
+
+        <!-- Column 2: Quick Links -->
+        <div>
+          <h4 class="mb-4 font-display text-sm font-bold uppercase tracking-wider text-white">Quick Links</h4>
+          <ul class="space-y-2.5 text-sm text-fnSlate">
+            <li><a href="#home" class="transition hover:text-fnCyan">Home</a></li>
+            <li><a href="#about" class="transition hover:text-fnCyan">About Us</a></li>
+            <li><a href="#services" class="transition hover:text-fnCyan">Services</a></li>
+            <li><a href="#portfolio" class="transition hover:text-fnCyan">Portfolio</a></li>
+            <li><a href="#pricing" class="transition hover:text-fnCyan">Pricing</a></li>
+            <li><a href="#team" class="transition hover:text-fnCyan">Team</a></li>
+            <li><a href="#faq" class="transition hover:text-fnCyan">FAQ</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Our Services -->
+        <div>
+          <h4 class="mb-4 font-display text-sm font-bold uppercase tracking-wider text-white">Our Services</h4>
+          <ul class="space-y-2.5 text-sm text-fnSlate">
+            <li><a href="#services" class="transition hover:text-fnCyan">Software Development</a></li>
+            <li><a href="#services" class="transition hover:text-fnCyan">Mobile App Development</a></li>
+            <li><a href="#services" class="transition hover:text-fnCyan">Website Development</a></li>
+            <li><a href="#services" class="transition hover:text-fnCyan">Business Automation</a></li>
+            <li><a href="#services" class="transition hover:text-fnCyan">IT Consulting</a></li>
+            <li><a href="#services" class="transition hover:text-fnCyan">School Management System</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Contact -->
+        <div class="min-w-0">
+          <h4 class="mb-4 font-display text-sm font-bold uppercase tracking-wider text-white">Contact</h4>
+          <ul class="space-y-3 text-sm text-fnSlate">
+            <li class="footer-contact-item">
+              <span class="footer-contact-icon" aria-hidden="true">
+                <i class="fa-solid fa-location-dot"></i>
+              </span>
+              <span class="footer-contact-text">7 James Robertson Street, Surulere, Lagos, Nigeria</span>
+            </li>
+            <li>
+              <a href="tel:+2348051478723" class="footer-contact-item transition hover:text-fnCyan">
+                <span class="footer-contact-icon" aria-hidden="true">
+                  <i class="fa-solid fa-phone"></i>
+                </span>
+                <span class="footer-contact-text">0805 147 8723</span>
+              </a>
+            </li>
+            <li>
+              <a href="mailto:info@forthnovatech.com" class="footer-contact-item transition hover:text-fnCyan">
+                <span class="footer-contact-icon" aria-hidden="true">
+                  <i class="fa-solid fa-envelope"></i>
+                </span>
+                <span class="footer-contact-text">info@forthnovatech.com</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://forthnovatech.com" target="_blank" rel="noopener" class="footer-contact-item transition hover:text-fnCyan">
+                <span class="footer-contact-icon" aria-hidden="true">
+                  <i class="fa-solid fa-globe"></i>
+                </span>
+                <span class="footer-contact-text">forthnovatech.com</span>
+              </a>
+            </li>
+          </ul>
+
+          <!-- Social Media Icons: Facebook, Instagram, X, TikTok -->
+          <div class="footer-social-row">
+            <a href="#" target="_blank" rel="noopener" aria-label="Forth Nova on Facebook" class="footer-social-btn">
+              <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+            </a>
+            <a href="#" target="_blank" rel="noopener" aria-label="Forth Nova on Instagram" class="footer-social-btn">
+              <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+            </a>
+            <a href="#" target="_blank" rel="noopener" aria-label="Forth Nova on X" class="footer-social-btn">
+              <i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
+            </a>
+            <a href="#" target="_blank" rel="noopener" aria-label="Forth Nova on TikTok" class="footer-social-btn">
+              <i class="fa-brands fa-tiktok" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-6 flex flex-wrap items-center justify-between gap-3 text-xs text-fnSlate">
+        <span>&copy; 2026 Forth Nova Technologies Ltd. All rights reserved.</span>
+        <span>Surulere, Lagos &bull; Nigeria</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp FAB -->
+  <button type="button" id="wa-fab" data-wa-msg="Hello Forth Nova Technologies, I would like to chat about a project." aria-label="Chat on WhatsApp" class="wa-pulse fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-waGreen text-fnVoid shadow-xl shadow-waGreen/35 transition hover:scale-105">
+    <svg class="h-7 w-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.01c-.25.7-1.45 1.34-2 1.42-.51.08-1.15.11-1.86-.12-.43-.14-.98-.32-1.69-.62-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.84 2.05.91 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.18-.31.4-.45.54-.15.15-.3.31-.13.6.17.3.77 1.27 1.65 2.05 1.13 1.01 2.08 1.32 2.38 1.47.3.15.47.12.65-.07.18-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.18 1.42z"/>
+    </svg>
+  </button>
+
+  <!-- Back-to-Top Button -->
+  <button type="button" id="back-to-top" aria-label="Back to top" class="pointer-events-none fixed bottom-24 right-6 z-40 flex h-11 w-11 items-center justify-center rounded-xl border border-fnCyan/40 bg-fnNavy/95 text-lg text-white opacity-0 shadow-lg transition hover:bg-fnBlue">
+    &uarr;
+  </button>
+
+  <!-- =====================================================================
+       CLEAN, NULL-SAFE VANILLA JAVASCRIPT
+       ===================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var WA_NUMBER = '2348051478723';
+      function openWhatsApp(message) {
+        var url = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(message || 'Hello Forth Nova Technologies!');
+        window.open(url, '_blank', 'noopener');
+      }
+
+      // Wire all generic WhatsApp buttons
+      document.querySelectorAll('.wa-trigger, #wa-fab').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          openWhatsApp(btn.getAttribute('data-wa-msg'));
+        });
+      });
+
+      // 1. Mobile Menu (Rock-solid, null-safe)
+      var menuOpen = document.getElementById('menu-open');
+      var menuClose = document.getElementById('menu-close');
+      var mobileMenu = document.getElementById('mobile-menu');
+      var mobileLinks = document.querySelectorAll('#mobile-menu .mobile-link');
+
+      function showMenu() {
+        if (!mobileMenu) return;
+        mobileMenu.classList.add('open');
+        document.body.classList.add('menu-open');
+      }
+      function hideMenu() {
+        if (!mobileMenu) return;
+        mobileMenu.classList.remove('open');
+        document.body.classList.remove('menu-open');
+      }
+      if (menuOpen) menuOpen.addEventListener('click', showMenu);
+      if (menuClose) menuClose.addEventListener('click', hideMenu);
+      mobileLinks.forEach(function (link) { link.addEventListener('click', hideMenu); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') hideMenu();
+      });
+
+      // 2. Scroll Progress, Sticky Navbar, Back-to-Top & Scroll-Spy
+      var scrollProg = document.getElementById('scroll-progress');
+      var navbar = document.getElementById('navbar');
+      var backTop = document.getElementById('back-to-top');
+      var navLinks = document.querySelectorAll('.nav-link');
+      var trackedIds = ['home', 'about', 'services', 'portfolio', 'pricing', 'team', 'contact'];
+
+      function handleScroll() {
+        var top = window.scrollY || document.documentElement.scrollTop || 0;
+        var docH = document.documentElement.scrollHeight - window.innerHeight;
+        if (scrollProg && docH > 0) {
+          scrollProg.style.width = Math.min(100, (top / docH) * 100) + '%';
+        }
+        if (navbar) navbar.classList.toggle('scrolled', top > 32);
+        if (backTop) {
+          if (top > 500) {
+            backTop.classList.remove('opacity-0', 'pointer-events-none');
+            backTop.classList.add('opacity-100', 'pointer-events-auto');
+          } else {
+            backTop.classList.add('opacity-0', 'pointer-events-none');
+            backTop.classList.remove('opacity-100', 'pointer-events-auto');
+          }
+        }
+        var current = 'home';
+        trackedIds.forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el && top >= el.offsetTop - 160) current = id;
+        });
+        navLinks.forEach(function (link) {
+          link.classList.toggle('active', link.getAttribute('data-nav') === current);
+        });
+      }
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      handleScroll();
+      if (backTop) {
+        backTop.addEventListener('click', function () {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      // 3. 5-Slide Hero & Live-Typing Widescreen Laptop Mockup
+      var slides = document.querySelectorAll('.hero-slide');
+      var inds = document.querySelectorAll('.hero-ind');
+      var termFile = document.getElementById('term-filename');
+      var termLang = document.getElementById('term-lang');
+      var termCode = document.getElementById('term-code');
+      var lmLabel1 = document.getElementById('lm-label-1');
+      var lmVal1 = document.getElementById('lm-val-1');
+      var lmLabel2 = document.getElementById('lm-label-2');
+      var lmVal2 = document.getElementById('lm-val-2');
+
+      var snippets = [
+        { file: 'forthnova-core.ts', lang: 'TYPESCRIPT', l1: 'Active Modules', v1: '12 Live', l2: 'System Uptime', v2: '99.98%', bars: [45, 68, 82, 95], code: '// Forth Nova Enterprise Core\nexport const syncSystem = (mod: string) => {\n  return {\n    module: mod,\n    status: "online",\n    region: "lagos-ng"\n  };\n};' },
+        { file: 'mobile_app.dart', lang: 'FLUTTER', l1: 'Platforms', v1: 'iOS & Android', l2: 'App Rating', v2: '4.9 / 5.0', bars: [55, 74, 86, 96], code: '// Cross-Platform Storefront\nclass NovaApp extends Widget {\n  Widget build(ctx) {\n    return MaterialApp(\n      theme: NovaTheme.navy,\n      home: HomeDashboard(),\n    );\n  }\n}' },
+        { file: 'page.tsx', lang: 'NEXT.JS', l1: 'Performance', v1: '99 / 100', l2: 'Load Time', v2: '0.6s', bars: [62, 76, 89, 98], code: '// Luxury Web Platform\nexport default function Home() {\n  return (\n    <NovaShell theme="navy">\n      <Hero status="live" />\n    </NovaShell>\n  );\n}' },
+        { file: 'workflow.py', lang: 'PYTHON', l1: 'Workflows', v1: 'Auto-Run', l2: 'Time Saved', v2: '+68%', bars: [50, 70, 84, 93], code: '# Business Automation\ndef process_order(order_id):\n  if verify_payment(order_id):\n    notify_whatsapp(order_id)\n    return "automated"' },
+        { file: 'cloud-infra.tf', lang: 'DOCKER / SQL', l1: 'Scaling', v1: 'Auto-Scale', l2: 'Security', v2: 'SSL / TLS', bars: [58, 72, 85, 95], code: '# Scalable Cloud Stack\nresource "nova_cluster" "prod" {\n  autoscale = true\n  backups   = "daily"\n  ssl       = true\n}' }
+      ];
+
+      var slideIdx = 0;
+      var typeTimer = null;
+
+      function typeCode(index) {
+        var s = snippets[index];
+        if (!s || !termCode) return;
+        clearInterval(typeTimer);
+        if (termFile) termFile.textContent = s.file;
+        if (termLang) termLang.textContent = s.lang;
+        if (lmLabel1) lmLabel1.textContent = s.l1;
+        if (lmVal1) lmVal1.textContent = s.v1;
+        if (lmLabel2) lmLabel2.textContent = s.l2;
+        if (lmVal2) lmVal2.textContent = s.v2;
+        s.bars.forEach(function (h, i) {
+          var b = document.getElementById('lm-bar-' + (i + 1));
+          if (b) b.style.height = h + '%';
+        });
+        termCode.textContent = '';
+        var i = 0;
+        typeTimer = setInterval(function () {
+          termCode.textContent += s.code.charAt(i);
+          i++;
+          if (i >= s.code.length) clearInterval(typeTimer);
+        }, 16);
+      }
+
+      function goToSlide(n) {
+        if (!slides.length) return;
+        slideIdx = (n + slides.length) % slides.length;
+        slides.forEach(function (el, i) { el.classList.toggle('active', i === slideIdx); });
+        inds.forEach(function (btn, i) {
+          if (i === slideIdx) {
+            btn.className = 'hero-ind rounded-lg bg-fnBlue px-3 py-1.5 font-display text-xs font-bold text-white transition';
+          } else {
+            btn.className = 'hero-ind rounded-lg bg-white/10 px-3 py-1.5 font-display text-xs font-bold text-fnSlate transition hover:bg-white/20';
+          }
+        });
+        typeCode(slideIdx);
+      }
+
+      inds.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          goToSlide(Number(btn.getAttribute('data-slide') || 0));
+        });
+      });
+      typeCode(0);
+      setInterval(function () { goToSlide(slideIdx + 1); }, 6000);
+
+      // 4. Interactive Project Scope Estimator
+      var estSrv = document.getElementById('est-service');
+      var estScale = document.getElementById('est-scale');
+      var estRange = document.getElementById('est-range');
+      var estTime = document.getElementById('est-timeline');
+      var estBtn = document.getElementById('est-wa-btn');
+
+      var estMatrix = {
+        'Custom Websites Development': { essential: ['₦300k – ₦400k', '2–3 Weeks'], growth: ['₦450k – ₦550k', '3–4 Weeks'], enterprise: ['₦550k – ₦650k', '4–5 Weeks'] },
+        'Business Automation': { essential: ['₦250k – ₦600k', '2–3 Weeks'], growth: ['₦650k – ₦1.2M', '4–6 Weeks'], enterprise: ['₦1.3M – ₦2M', '6–8 Weeks'] },
+        'Mobile App Development': { essential: ['₦1M – ₦2.2M', '6–8 Weeks'], growth: ['₦2.5M – ₦4M', '8–10 Weeks'], enterprise: ['₦4.2M – ₦6M', '10–14 Weeks'] },
+        'Custom Software Development': { essential: ['₦1M – ₦2.5M', '6–8 Weeks'], growth: ['₦3M – ₦6M', '8–12 Weeks'], enterprise: ['₦6.5M – ₦10M', '12–16 Weeks'] }
+      };
+
+      function updateEstimator() {
+        if (!estSrv || !estScale || !estRange || !estTime) return;
+        var data = (estMatrix[estSrv.value] || estMatrix['Custom Websites Development'])[estScale.value] || ['₦300k – ₦650k', '3–5 Weeks'];
+        estRange.textContent = data[0];
+        estTime.textContent = data[1];
+      }
+      if (estSrv) estSrv.addEventListener('change', updateEstimator);
+      if (estScale) estScale.addEventListener('change', updateEstimator);
+      updateEstimator();
+
+      if (estBtn) {
+        estBtn.addEventListener('click', function () {
+          var s = estSrv ? estSrv.value : 'Custom Software';
+          var sc = estScale ? estScale.options[estScale.selectedIndex].text : 'Standard';
+          var r = estRange ? estRange.textContent : '';
+          openWhatsApp('Hello Forth Nova Technologies,\n\n*Project Scope Estimate*\n• Service: ' + s + '\n• Scale: ' + sc + '\n• Indicative Range: ' + r);
+        });
+      }
+
+      // 5. Portfolio Category Filters (Clean hidden/display toggling, zero stuck opacity)
+      var pfFilters = document.querySelectorAll('#portfolio-filters .pf-filter-btn');
+      var pfCards = document.querySelectorAll('#portfolio-grid .pf-card');
+
+      pfFilters.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var filter = btn.getAttribute('data-filter') || 'all';
+          pfFilters.forEach(function (b) {
+            b.className = 'pf-filter-btn rounded-full border border-fnCyan/25 bg-fnNavy/70 px-5 py-2 text-sm font-semibold text-fnSlate transition hover:border-fnCyan hover:text-white';
+          });
+          btn.className = 'pf-filter-btn rounded-full bg-fnBlue px-5 py-2 text-sm font-semibold text-white shadow-lg shadow-fnBlue/30 transition';
+
+          pfCards.forEach(function (card) {
+            var show = filter === 'all' || card.getAttribute('data-cat') === filter;
+            card.classList.toggle('hidden', !show);
+          });
+        });
+      });
+
+      // Portfolio Card Radial Spotlight (Desktop hover)
+      pfCards.forEach(function (card) {
+        card.addEventListener('mousemove', function (e) {
+          var rect = card.getBoundingClientRect();
+          card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+          card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+        });
+      });
+
+      // Portfolio Inner Tabs (High z-index, null-safe)
+      document.querySelectorAll('.pf-tab-btn').forEach(function (tab) {
+        tab.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var group = tab.parentElement;
+          if (group) {
+            group.querySelectorAll('.pf-tab-btn').forEach(function (t) {
+              t.classList.remove('active', 'text-fnIce');
+              t.classList.add('text-fnSlate');
+            });
+          }
+          tab.classList.add('active', 'text-fnIce');
+          tab.classList.remove('text-fnSlate');
+
+          var target = tab.getAttribute('data-target');
+          if (!target) return;
+          ['a', 'b', 'c'].forEach(function (k) {
+            var el = document.getElementById(target + '-' + k);
+            var val = tab.getAttribute('data-' + k);
+            if (el && val) el.textContent = val;
+          });
+          var bar = document.getElementById(target + '-w');
+          var w = tab.getAttribute('data-w');
+          if (bar && w) bar.style.width = w;
+        });
+      });
+
+      // 6. Client Stories Auto Slider
+      var tSlides = document.querySelectorAll('.test-slide');
+      var tDots = document.querySelectorAll('.test-dot');
+      var tIdx = 0;
+
+      function showTest(n) {
+        if (!tSlides.length) return;
+        tIdx = (n + tSlides.length) % tSlides.length;
+        tSlides.forEach(function (s, i) { s.classList.toggle('hidden', i !== tIdx); });
+        tDots.forEach(function (d, i) {
+          if (i === tIdx) {
+            d.className = 'test-dot h-2 w-8 rounded-full bg-fnCyan transition-all';
+          } else {
+            d.className = 'test-dot h-2 w-3 rounded-full bg-white/20 transition-all';
+          }
+        });
+      }
+      tDots.forEach(function (d) {
+        d.addEventListener('click', function () { showTest(Number(d.getAttribute('data-t') || 0)); });
+      });
+      setInterval(function () { showTest(tIdx + 1); }, 6500);
+
+      // 7. FAQ Accordion
+      document.querySelectorAll('.faq-toggle').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var item = btn.closest('.faq-item');
+          if (!item) return;
+          var content = item.querySelector('.faq-content');
+          var isOpen = item.classList.contains('open');
+
+          document.querySelectorAll('.faq-item').forEach(function (other) {
+            other.classList.remove('open');
+            var c = other.querySelector('.faq-content');
+            if (c) c.style.maxHeight = null;
+          });
+
+          if (!isOpen && content) {
+            item.classList.add('open');
+            content.style.maxHeight = content.scrollHeight + 'px';
+          }
+        });
+      });
+
+      // 8. Contact Form -> WhatsApp
+      var form = document.getElementById('contact-form');
+      var feedback = document.getElementById('form-feedback');
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var name = (document.getElementById('cf-name') || {}).value || '';
+          var phone = (document.getElementById('cf-phone') || {}).value || '';
+          var email = (document.getElementById('cf-email') || {}).value || '';
+          var service = (document.getElementById('cf-service') || {}).value || '';
+          var details = (document.getElementById('cf-details') || {}).value || '';
+
+          if (!name.trim() || !phone.trim() || !email.trim() || !details.trim()) {
+            if (feedback) {
+              feedback.classList.remove('hidden');
+              feedback.textContent = 'Please complete all required fields before sending.';
+            }
+            return;
+          }
+
+          if (feedback) {
+            feedback.classList.remove('hidden');
+            feedback.textContent = 'Opening WhatsApp with your project brief ready to send...';
+          }
+
+          openWhatsApp(
+            'Hello Forth Nova Technologies,\n\n*New Project Inquiry*\n• Name: ' + name.trim() +
+            '\n• Phone: ' + phone.trim() +
+            '\n• Email: ' + email.trim() +
+            '\n• Service: ' + service +
+            '\n• Details: ' + details.trim()
+          );
+          form.reset();
+        });
+      }
+    });
+  </script>
+</body>
+</html>
